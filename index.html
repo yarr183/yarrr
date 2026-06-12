@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="ko" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>전소현 | Portfolio</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* ─── CUSTOM BASE STYLES ─── */
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #F9F9F7; /* 부드러운 오프화이트 */
+            color: #2C2C2C; /* 딥 차콜 */
+            overflow-x: hidden;
+        }
+        .font-serif {
+            font-family: 'Playfair Display', serif;
+        }
+
+        /* ─── COLOR PALETTE ─── */
+        .text-gold { color: #C5A059; } /* 샴페인 골드 */
+        .bg-gold { background-color: #C5A059; }
+        .border-gold { border-color: #C5A059; }
+        .text-navy { color: #1A2B3C; } /* 미드나잇 네이비 */
+        .bg-navy { background-color: #1A2B3C; }
+
+        /* ─── ANIMATIONS & EFFECTS ─── */
+        /* 스크롤 시 등장하는 페이드인 효과 */
+        .fade-in-section {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: opacity 1.2s cubic-bezier(0.25, 1, 0.5, 1), transform 1.2s cubic-bezier(0.25, 1, 0.5, 1);
+        }
+        .fade-in-section.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* 히어로 배경에 들어갈 은은한 빛 무리 애니메이션 */
+        @keyframes pulseGlow {
+            0%, 100% { transform: scale(1) translate(0px, 0px); opacity: 0.4; }
+            50% { transform: scale(1.1) translate(30px, -20px); opacity: 0.6; }
+        }
+        .bg-glow-1 {
+            animation: pulseGlow 10s infinite ease-in-out;
+        }
+        .bg-glow-2 {
+            animation: pulseGlow 14s infinite ease-in-out reverse;
+        }
+
+        /* 타이핑 커서 깜빡임 효과 */
+        .typing-cursor::after {
+            content: '|';
+            animation: blink 0.8s infinite;
+            color: #C5A059;
+            margin-left: 2px;
+        }
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0; }
+        }
+
+        /* 카드 컴포넌트 기본 스타일 및 호버 럭셔리 섀도우 */
+        .premium-card {
+            background-color: #FFFFFF;
+            border: 1px solid rgba(0, 0, 0, 0.04);
+            border-radius: 16px;
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.015);
+            transition: all 0.5s cubic-bezier(0.25, 1, 0.5, 1);
+        }
+        .premium-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 20px 40px rgba(26, 43, 60, 0.06);
+            border-color: rgba(197, 160, 89, 0.3);
+        }
+
+        /* 진행률 바 애니메이션 준비 */
+        .progress-bar-fill {
+            width: 0%;
+            transition: width 1.5s cubic-bezier(0.25, 1, 0.5, 1);
+        }
+        .visible .progress-bar-fill.bar-lang { width: 95%; }
+        .visible .progress-bar-fill.bar-comm { width: 90%; }
+        .visible .progress-bar-fill.bar-adapt { width: 88%; }
+    </style>
+</head>
+<body>
+
+    <nav class="fixed top-0 left-0 w-full z-50 bg-[#F9F9F7]/80 backdrop-blur-md border-b border-black/5 px-6 py-4 md:px-12 flex justify-between items-center">
+        <a href="#" class="font-serif text-xl font-bold tracking-wider text-navy transition-colors hover:text-gold">SH.PORTFOLIO</a>
+        <div class="hidden md:flex space-x-10 text-xs tracking-[0.2em] text-gray-500 font-semibold">
+            <a href="#about" class="hover:text-gold transition-colors duration-300">ABOUT</a>
+            <a href="#skills" class="hover:text-gold transition-colors duration-300">SKILLS</a>
+            <a href="#favorites" class="hover:text-gold transition-colors duration-300">FAVORITES</a>
+            <a href="#dream" class="hover:text-gold transition-colors duration-300">DREAM</a>
+        </div>
+        <div class="text-xs text-gold font-medium tracking-widest hidden sm:block">
+            STUDENT PORTFOLIO
+        </div>
+    </nav>
+
+    <section class="relative h-screen w-full flex flex-col justify-center items-center px-6 text-center overflow-hidden bg-[#F9F9F7]">
+        <div class="absolute top-1/4 left-1/4 w-96 h-96 bg-[#C5A059]/10 rounded-full blur-3xl bg-glow-1 -z-10"></div>
+        <div class="absolute bottom-1/4 right-1/4 w-[400px] h-[400px] bg-[#1A2B3C]/5 rounded-full blur-3xl bg-glow-2 -z-10"></div>
+        
+        <div class="relative z-10 space-y-8 max-w-4xl">
+            <p class="text-xs uppercase tracking-[0.4em] text-gold font-bold">Welcome to my archive</p>
+            
+            <h1 class="font-serif text-5xl md:text-7xl font-light tracking-tight text-navy">
+                전 소 현 <span class="text-gold font-normal italic text-4xl md:text-6xl">Sohyun</span>
+            </h1>
+            
+            <div class="h-12 flex items-center justify-center">
+                <p id="typing-text" class="typing-cursor text-sm md:text-lg text-gray-600 max-w-2xl font-light leading-relaxed tracking-wide min-h-[1.5em]"></p>
+            </div>
+        </div>
+        
+        <div class="absolute bottom-10 left-1/2 -translate-x-1/2 text-gray-400 animate-bounce text-sm tracking-widest flex flex-col items-center gap-2">
+            <span class="uppercase text-[9px] tracking-[0.3em] font-bold">Scroll to Explore</span>
+            <i class="fa-solid fa-chevron-down text-xs text-gold"></i>
+        </div>
+    </section>
+
+    <section id="about" class="fade-in-section py-32 px-6 md:px-12 lg:px-24 max-w-7xl mx-auto border-b border-black/5">
+        <div class="flex flex-col lg:flex-row gap-16 items-center">
+            
+            <div class="w-full lg:w-2/5 flex justify-center">
+                <div class="relative w-72 h-80 md:w-80 md:h-[340px] bg-white border border-black/5 rounded-2xl shadow-xl p-8 flex flex-col justify-between overflow-hidden group">
+                    <div class="absolute top-0 left-0 w-full h-2 bg-gradient-to-r from-gold to-navy"></div>
+                    <div class="space-y-4 pt-4">
+                        <span class="font-serif text-6xl text-gold/20 block">“</span>
+                        <p class="text-navy font-serif text-2xl italic font-semibold leading-snug">
+                            나만의 시선과 <br>취향을 수집하는 <br>아카이브 공간
+                        </p>
+                    </div>
+                    <div class="border-t border-black/5 pt-4">
+                        <span class="text-[10px] tracking-widest text-gray-400 uppercase font-bold">Profile Identity</span>
+                        <p class="text-navy font-bold tracking-wider text-sm">JEON SOHYUN</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="w-full lg:w-3/5 space-y-8">
+                <div class="space-y-2">
+                    <span class="text-xs uppercase tracking-[0.2em] text-gold font-bold">01 / Biography</span>
+                    <h2 class="font-serif text-3xl md:text-4xl text-navy font-bold">About Me</h2>
+                </div>
+                
+                <p class="text-gray-600 font-light leading-relaxed text-sm md:text-base">
+                    안녕하세요, 전소현입니다! 저는 사소하고 아기자기한 것에서 행복을 찾고, 새로운 경험을 마주하는 것을 즐깁니다. 문화적 다양성과 글로벌 소통에 깊은 관심을 두고 저만의 특별한 포트폴리오를 채워나가고 있습니다.
+                </p>
+                
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 pt-6 border-t border-black/10">
+                    <div class="premium-card p-5 flex items-center gap-4">
+                        <div class="w-10 h-10 rounded-xl bg-[#F2F2ED] flex items-center justify-center text-navy"><i class="fa-solid fa-user text-xs"></i></div>
+                        <div><span class="text-gray-400 block text-[10px] uppercase tracking-wider font-bold">Name</span><p class="text-navy font-bold text-sm">전소현</p></div>
+                    </div>
+                    <div class="premium-card p-5 flex items-center gap-4">
+                        <div class="w-10 h-10 rounded-xl bg-[#F2F2ED] flex items-center justify-center text-navy"><i class="fa-solid fa-magnifying-glass text-xs"></i></div>
+                        <div><span class="text-gray-400 block text-[10px] uppercase tracking-wider font-bold">Interest</span><p class="text-navy font-bold text-sm">키링 모으기 (오브제 수집)</p></div>
+                    </div>
+                    <div class="premium-card p-5 flex items-center gap-4">
+                        <div class="w-10 h-10 rounded-xl bg-[#F2F2ED] flex items-center justify-center text-navy"><i class="fa-solid fa-clapperboard text-xs"></i></div>
+                        <div><span class="text-gray-400 block text-[10px] uppercase tracking-wider font-bold">Hobby</span><p class="text-navy font-bold text-sm">영화 감상 및 분석</p></div>
+                    </div>
+                </div>
+            </div>
+            
+        </div>
+    </section>
+
+    <section id="skills" class="fade-in-section py-32 px-6 md:px-12 lg:px-24 max-w-7xl mx-auto border-b border-black/5">
+        <div class="text-center space-y-2 mb-20">
+            <span class="text-xs uppercase tracking-[0.2em] text-gold font-bold">02 / Competency</span>
+            <h2 class="font-serif text-3xl md:text-4xl text-navy font-bold">My Skills</h2>
+            <p class="text-xs text-gray-400 max-w-md mx-auto font-light pt-2">소현이가 가진 가장 강력하고 가치 있는 주요 잠재 역량 리스트입니다.</p>
+        </div>
+        
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-5xl mx-auto">
+            <div class="premium-card p-6 space-y-3">
+                <div class="flex justify-between items-center text-sm">
+                    <span class="text-navy font-bold flex items-center gap-2">
+                        <i class="fa-solid fa-language text-gold"></i> 언어 능력
+                    </span>
+                    <span class="text-gold font-semibold text-xs">95%</span>
+                </div>
+                <div class="w-full h-1.5 bg-[#F2F2ED] rounded-full overflow-hidden">
+                    <div class="progress-bar-fill bar-lang h-full bg-gold rounded-full"></div>
+                </div>
+                <p class="text-gray-400 text-[11px] font-light">글로벌 소통의 핵심이 되는 언어 감각 및 습득력이 뛰어납니다.</p>
+            </div>
+
+            <div class="premium-card p-6 space-y-3">
+                <div class="flex justify-between items-center text-sm">
+                    <span class="text-navy font-bold flex items-center gap-2">
+                        <i class="fa-solid fa-comments text-gold"></i> 커뮤니케이션
+                    </span>
+                    <span class="text-gold font-semibold text-xs">90%</span>
+                </div>
+                <div class="w-full h-1.5 bg-[#F2F2ED] rounded-full overflow-hidden">
+                    <div class="progress-bar-fill bar-comm h-full bg-navy rounded-full"></div>
+                </div>
+                <p class="text-gray-400 text-[11px] font-light">다양한 사람들과 유연하고 자연스럽게 대화하며 소통합니다.</p>
+            </div>
+
+            <div class="premium-card p-6 space-y-3">
+                <div class="flex justify-between items-center text-sm">
+                    <span class="text-navy font-bold flex items-center gap-2">
+                        <i class="fa-solid fa-earth-asia text-gold"></i> 글로벌 적응력
+                    </span>
+                    <span class="text-gold font-semibold text-xs">88%</span>
+                </div>
+                <div class="w-full h-1.5 bg-[#F2F2ED] rounded-full overflow-hidden">
+                    <div class="progress-bar-fill bar-adapt h-full bg-navy rounded-full"></div>
+                </div>
+                <p class="text-gray-400 text-[11px] font-light">새로운 문화 환경 속에서도 빠르게 중심을 잡고 적응합니다.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="favorites" class="fade-in-section py-32 px-6 md:px-12 lg:px-24 max-w-7xl mx-auto border-b border-black/5">
+        <div class="text-center space-y-2 mb-20">
+            <span class="text-xs uppercase tracking-[0.2em] text-gold font-bold">03 / Taste Preference</span>
+            <h2 class="font-serif text-3xl md:text-4xl text-navy font-bold">My Favorites</h2>
+        </div>
+        
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+            <div class="premium-card p-8 text-center space-y-4 group">
+                <div class="w-16 h-16 rounded-2xl bg-[#F2F2ED] flex items-center justify-center text-3xl mx-auto group-hover:scale-110 transition-transform">
+                    🐧
+                </div>
+                <div class="space-y-1">
+                    <h3 class="text-base font-bold text-navy">배츠마루</h3>
+                    <p class="text-xs text-gray-400">Badtz-Maru</p>
+                </div>
+                <p class="text-xs text-gray-500 font-light pt-2 border-t border-black/5">시크하고 장난기 가득한 반전 매력의 최애 산리오 캐릭터</p>
+            </div>
+
+            <div class="premium-card p-8 text-center space-y-4 group">
+                <div class="w-16 h-16 rounded-2xl bg-[#F2F2ED] flex items-center justify-center text-3xl mx-auto group-hover:scale-110 transition-transform">
+                    🐤
+                </div>
+                <div class="space-y-1">
+                    <h3 class="text-base font-bold text-navy">안녕자유야 꼬꼬</h3>
+                    <p class="text-xs text-gray-400">Choko Choko</p>
+                </div>
+                <p class="text-xs text-gray-500 font-light pt-2 border-t border-black/5">바라만 봐도 힐링 되는 귀엽고 소중한 애착 캐릭터</p>
+            </div>
+
+            <div class="premium-card p-8 text-center space-y-4 group">
+                <div class="w-16 h-16 rounded-2xl bg-[#F2F2ED] flex items-center justify-center text-3xl mx-auto group-hover:scale-110 transition-transform">
+                    🗝️
+                </div>
+                <div class="space-y-1">
+                    <h3 class="text-base font-bold text-navy">키링 모으기</h3>
+                    <p class="text-xs text-gray-400">Keyring Collecting</p>
+                </div>
+                <p class="text-xs text-gray-500 font-light pt-2 border-t border-black/5">가방 속에 작은 개성을 더하는 나만의 아기자기한 오브제 수집</p>
+            </div>
+
+            <div class="premium-card p-8 text-center space-y-4 group">
+                <div class="w-16 h-16 rounded-2xl bg-[#F2F2ED] flex items-center justify-center text-3xl mx-auto group-hover:scale-110 transition-transform">
+                    🎬
+                </div>
+                <div class="space-y-1">
+                    <h3 class="text-base font-bold text-navy">영화 보기</h3>
+                    <p class="text-xs text-gray-400">Watching Movies</p>
+                </div>
+                <p class="text-xs text-gray-500 font-light pt-2 border-t border-black/5">다양한 서사와 미장센 속으로 빠져드는 영감 가득한 취미</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="dream" class="fade-in-section py-32 px-6 md:px-12 lg:px-24 max-w-5xl mx-auto">
+        <div class="text-center space-y-2 mb-16">
+            <span class="text-xs uppercase tracking-[0.2em] text-gold font-bold">04 / Future Vision</span>
+            <h2 class="font-serif text-3xl md:text-4xl text-navy font-bold">My Dream</h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+            <div class="premium-card p-8 space-y-4 relative overflow-hidden">
+                <div class="absolute -top-6 -right-6 font-serif text-8xl text-black/5 font-bold select-none">01</div>
+                <div class="w-10 h-10 rounded-xl bg-gold/10 flex items-center justify-center text-gold"><i class="fa-solid fa-plane-departure text-xs"></i></div>
+                <h3 class="text-lg font-bold text-navy">해외 교환학생 가기</h3>
+                <p class="text-sm text-gray-500 font-light leading-relaxed">
+                    내가 가진 탁월한 언어 역량을 진짜 무대로 넓히는 기회. 낯선 도시에 직접 살아가며 글로벌 시야를 넓히고 새로운 문화권의 사람들과 폭넓게 소통해 보는 것이 주요 목표입니다.
+                </p>
+            </div>
+
+            <div class="premium-card p-8 space-y-4 relative overflow-hidden">
+                <div class="absolute -top-6 -right-6 font-serif text-8xl text-black/5 font-bold select-none">02</div>
+                <div class="w-10 h-10 rounded-xl bg-navy/10 flex items-center justify-center text-navy"><i class="fa-solid fa-coins text-xs"></i></div>
+                <h3 class="text-lg font-bold text-navy">스마트한 고효율 경제 활동</h3>
+                <p class="text-sm text-gray-500 font-light leading-relaxed">
+                    불필요한 육체적 고단함을 최소화하고, 고유의 언어 능력과 효율적인 가치 창출력을 기반으로 완벽한 워라밸을 확보하여 스마트하게 재화를 쌓아가는 미래를 지향합니다.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <footer class="py-12 text-center text-xs tracking-widest text-gray-400 bg-[#F2F2ED]/40 border-t border-black/5 space-y-2">
+        <p class="font-medium text-gray-500">Made with AI & My Imagination</p>
+        <p class="text-[10px] text-gray-400/80">&copy; 2026 Jeon Sohyun Personal Archive.</p>
+    </footer>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            
+            // 1. 타이핑 애니메이션 기능 구현
+            const sloganText = "언어의 장벽을 넘어 세계와 소통하며, 나만의 작은 행복을 수집하는 전소현입니다.";
+            const typingTarget = document.getElementById("typing-text");
+            let index = 0;
+
+            function typeSlogan() {
+                if (index < sloganText.length) {
+                    typingTarget.textContent += sloganText.charAt(index);
+                    index++;
+                    setTimeout(typeSlogan, 70); // 타이핑 속도 조절
+                } else {
+                    typingTarget.classList.remove("typing-cursor");
+                }
+            }
+            
+            // 히어로 화면 진입 후 약간의 딜레이 뒤 타이핑 작동
+            setTimeout(typeSlogan, 600);
+
+            // 2. 스크롤 인터랙션 관찰자 설정 (페이드인 및 스킬 바 애니메이션 트리거)
+            const fadeSections = document.querySelectorAll(".fade-in-section");
+
+            const sectionObserver = new IntersectionObserver((entries) => {
+                entries.forEach((entry) => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add("visible");
+                    }
+                });
+            }, {
+                threshold: 0.12
+            });
+
+            fadeSections.forEach((section) => {
+                sectionObserver.observe(section);
+            });
+        });
+    </script>
+</body>
+</html>
